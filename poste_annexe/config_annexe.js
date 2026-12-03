@@ -1,8 +1,8 @@
 /* Aïn Souk v2 — configuration du poste de l'annexe (CONFIDENTIEL : contient les clés privées).
    Ce fichier doit rester sur l'ordinateur de l'annexe, à côté de poste_annexe.html. */
 window.AINSOUK_ANNEXE = {
- "version": 1794673319690,
- "genere": "2026-11-14T16:21:59.690Z",
+ "version": 1796329750479,
+ "genere": "2026-12-03T20:29:10.479Z",
  "cles": {
   "encPub": {
    "key_ops": [
@@ -60,11 +60,11 @@ window.AINSOUK_ANNEXE = {
    "nom": "Administrateur du poste",
    "fonction": "",
    "souks": [],
-   "sel": "DMWCOTrYkZN35/2c6DSJHQ==",
-   "hash": "gd37i4ArSa7VnQfdjURznW9jxNoSqzNup6fxD7VLhk4=",
+   "sel": "sQVZYus2EHbv/H4Em3hhRA==",
+   "hash": "VOPSKWM8T4OUWP0x2yn+Yi6nFpX5SFRn+J7jX+S5iGo=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "agent01",
@@ -72,11 +72,11 @@ window.AINSOUK_ANNEXE = {
    "nom": "Agent d'autorité",
    "fonction": "قائد",
    "souks": [],
-   "sel": "rUxAUXs/B/ptNHLeRZTW1A==",
-   "hash": "nCv8G2s2muQY7betLjApGdysdktYjpoRc+9EQcOeE1A=",
+   "sel": "1K0eEdAqiW9xpX1q88VkGQ==",
+   "hash": "SlABX36kxj36RsSx6HZvmD4W3Q0635z/FjC2gXtJcZs=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "aux01",
@@ -87,11 +87,11 @@ window.AINSOUK_ANNEXE = {
     "sk",
     "mbk"
    ],
-   "sel": "DrSxz6uLUCzg2q291Jc0jQ==",
-   "hash": "3UYjf/PZJESeel4FuuUxCjJRhJausW+GbMo58E7xS40=",
+   "sel": "b2whu+DlcGf8UcQiYHf7Sg==",
+   "hash": "Wk/3pqBqTt8xWorQjDtBbGOp74x+17RITrbgT5Eq2/o=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "aux02",
@@ -103,11 +103,11 @@ window.AINSOUK_ANNEXE = {
     "jm",
     "ad"
    ],
-   "sel": "PARBSEmKZh8hjRBY+aQHbA==",
-   "hash": "4XB2eflf66dz7/CyabymmIS4ZGXGxPTj97BP+NZywBg=",
+   "sel": "ZqA1YN2wv9hZD4iTEmlh0A==",
+   "hash": "viVRBaYQnrdUAFFyGCDCvzArZZiJeDhQjTKbOOZJfW8=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "aux03",
@@ -119,11 +119,11 @@ window.AINSOUK_ANNEXE = {
     "nr",
     "kh"
    ],
-   "sel": "osqVvR4bLFW+i9R6VX8Rsw==",
-   "hash": "9smXyLb0LL6kOVewi1DzwBs4kJEzf5cKvN5TdM1XHYQ=",
+   "sel": "haz6WRLtlBSQje4axaK2wg==",
+   "hash": "jbU2sWS4nPXc/wCkufiEAL8WEQOv2aViP9En/86R7b8=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   }
  ],
  "souks": [

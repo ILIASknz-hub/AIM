@@ -187,14 +187,14 @@ VIEWS.login=async()=>`<div class="login"><div class="head"><div class="logo">${L
 <div class="card" style="padding:18px 18px 20px">
 <b style="font-size:17px;color:var(--navy)">تسجيل الدخول</b>
 <label class="l">اسم المستخدم</label><input id="l_id" dir="ltr" autocomplete="username" autocapitalize="none" placeholder="aux01">
-<label class="l">كلمة المرور</label><input id="l_pw" dir="ltr" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')connexion()">
+<label class="l">القن السري (4 أرقام)</label><input id="l_pw" dir="ltr" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="••••" onkeydown="if(event.key==='Enter')connexion()">
 <div id="l_err"></div>
 <button class="btn" id="l_btn" onclick="connexion()">دخول</button>
 <div class="mute center" style="margin-top:12px">تُسلَّم الحسابات من طرف الملحقة الإدارية.</div></div>
 <div class="center"><button class="chip" style="font-size:13px" onclick="importerConfig()">تحديث الإعدادات من ملف الملحقة</button></div></div>`;
 async function connexion(){const id=$('#l_id').value.trim().toLowerCase(),pw=$('#l_pw').value;const err=t=>$('#l_err').innerHTML=`<div class="err">${t}</div>`;
  const bl=(await kvGet('blocage'))||{n:0,t:0};if(bl.t>Date.now())return err('محاولات كثيرة. يُرجى الانتظار دقيقة واحدة.');
- if(!id||!pw)return err('يُرجى إدخال اسم المستخدم وكلمة المرور.');
+ if(!id||!pw)return err('يُرجى إدخال اسم المستخدم والقن السري.');
  $('#l_btn').disabled=true;$('#l_btn').textContent='جارٍ التحقق…';
  const u=CFG.comptes.find(c=>c.id===id&&c.actif!==false);let ok=false;
  if(u){ok=(await empreinte(pw,u.sel,u.iter))===u.hash}

@@ -17,12 +17,12 @@ const ITER=100000;
 
 /* ---------- Comptes (le mot de passe est transformé en empreinte, il n'est jamais stocké en clair) ---------- */
 const COMPTES=[
- // identifiant, mot de passe initial, rôle (admin | agent | auxiliaire), nom, fonction, souks affectés (codes)
+ // identifiant, mot de passe initial (null = code à 4 chiffres fourni par la variable MDP_<IDENTIFIANT>, ou empreinte existante conservée), rôle (admin | agent | auxiliaire), nom, fonction, souks affectés (codes)
  ['admin',  'Annexe@2026','admin',     'Administrateur du poste','',      []],
  ['agent01','Caid@2026',  'agent',     'Agent d\'autorité',     'قائد',   []],
- ['aux01',  'Souk@2026',  'auxiliaire','أحمد العلوي',           'مقدم',   ['sk','mbk']],
- ['aux02',  'Souk@2026',  'auxiliaire','محمد بناني',            'شيخ',    ['hk','jm','ad']],
- ['aux03',  'Souk@2026',  'auxiliaire','يوسف الإدريسي',         'مقدم',   ['dg','nr','kh']],
+ ['aux01',  null,         'auxiliaire','أحمد العلوي',           'مقدم',   ['sk','mbk']],
+ ['aux02',  null,         'auxiliaire','محمد بناني',            'شيخ',    ['hk','jm','ad']],
+ ['aux03',  null,         'auxiliaire','يوسف الإدريسي',         'مقدم',   ['dg','nr','kh']],
 ];
 
 /* ---------- Référentiel des souks hebdomadaires (codes stables) ---------- */
@@ -74,7 +74,16 @@ if(process.argv.includes('--cles')||!fs.existsSync(fCles)){
 } else K=JSON.parse(fs.readFileSync(fCles,'utf8'));
 
 const comptes=[];
-for(const [id,mdp,role,nom,fonction,souks] of COMPTES){const sel=b64(crypto.getRandomValues(new Uint8Array(16)));comptes.push({id,role,nom,fonction,souks,sel,hash:await empreinte(mdp,sel),iter:ITER,actif:true,cree:new Date().toISOString().slice(0,10)})}
+/* Les codes des auxiliaires ne figurent jamais dans le dépôt : ils sont fournis au lancement
+   (ex. MDP_AUX01=4821 node outils/generer_config.mjs) ; à défaut, l'empreinte existante est conservée. */
+let anciens=[];const fPrev=path.join(ROOT,'poste_annexe','config_annexe.js');
+if(fs.existsSync(fPrev)){const t=fs.readFileSync(fPrev,'utf8');anciens=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)).comptes||[]}
+for(const [id,mdp0,role,nom,fonction,souks] of COMPTES){
+ const mdp=process.env['MDP_'+id.toUpperCase()]||mdp0;const ancien=anciens.find(c=>c.id===id);
+ if(!mdp&&!ancien)throw new Error('Aucun mot de passe pour '+id+' : définir la variable MDP_'+id.toUpperCase());
+ if(role==='auxiliaire'&&mdp&&!/^\d{4}$/.test(mdp))throw new Error('Le code de '+id+' doit comporter exactement 4 chiffres.');
+ if(!mdp){comptes.push({...ancien,role,nom,fonction,souks});continue}
+ const sel=b64(crypto.getRandomValues(new Uint8Array(16)));comptes.push({id,role,nom,fonction,souks,sel,hash:await empreinte(mdp,sel),iter:ITER,actif:true,cree:new Date().toISOString().slice(0,10)})}
 const version=Date.now();
 const tel={version,genere:new Date().toISOString(),kid:K.kid,cleChiffrement:K.encPub,cleSignature:K.sigPub,comptes:comptes.filter(c=>c.role==='auxiliaire'),souks:SOUKS.map(({id,fr,ar,jour,actif})=>({id,fr,ar,jour,actif}))};
 const annexe={version,genere:tel.genere,cles:K,comptes,souks:SOUKS};

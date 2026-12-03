@@ -20,9 +20,11 @@ Le système comprend deux parties, qui fonctionnent **sans Internet** :
 |---|---|---|---|
 | `admin` | `Annexe@2026` | Administrateur | Poste de l'annexe |
 | `agent01` | `Caid@2026` | Agent d'autorité | Poste de l'annexe |
-| `aux01` | `Souk@2026` | Auxiliaire (Sidi Kacem, Mechra Bel Ksiri) | Téléphone |
-| `aux02` | `Souk@2026` | Auxiliaire (Had Kourt, Jorf El Melha, Aïn Dfali) | Téléphone |
-| `aux03` | `Souk@2026` | Auxiliaire (Dar Gueddari, Nouirate, Khnichet) | Téléphone |
+| `aux01` | code à 4 chiffres | Auxiliaire (Sidi Kacem, Mechra Bel Ksiri) | Téléphone |
+| `aux02` | code à 4 chiffres | Auxiliaire (Had Kourt, Jorf El Melha, Aïn Dfali) | Téléphone |
+| `aux03` | code à 4 chiffres | Auxiliaire (Dar Gueddari, Nouirate, Khnichet) | Téléphone |
+
+Les codes des auxiliaires ne figurent pas dans ce dépôt : ils sont remis individuellement par l'administrateur de l'annexe.
 
 ## Créer des comptes
 

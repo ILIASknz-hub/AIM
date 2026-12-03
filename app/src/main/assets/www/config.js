@@ -1,8 +1,8 @@
 /* Aïn Souk v2 — configuration des téléphones (générée automatiquement : ne pas modifier à la main).
    Contient les comptes des auxiliaires (empreintes des mots de passe), les souks et les clés PUBLIQUES. */
 window.AINSOUK_CONFIG = {
- "version": 1794673319690,
- "genere": "2026-11-14T16:21:59.690Z",
+ "version": 1796329750479,
+ "genere": "2026-12-03T20:29:10.479Z",
  "kid": "KMWGLO9WV",
  "cleChiffrement": {
   "key_ops": [
@@ -34,11 +34,11 @@ window.AINSOUK_CONFIG = {
     "sk",
     "mbk"
    ],
-   "sel": "DrSxz6uLUCzg2q291Jc0jQ==",
-   "hash": "3UYjf/PZJESeel4FuuUxCjJRhJausW+GbMo58E7xS40=",
+   "sel": "b2whu+DlcGf8UcQiYHf7Sg==",
+   "hash": "Wk/3pqBqTt8xWorQjDtBbGOp74x+17RITrbgT5Eq2/o=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "aux02",
@@ -50,11 +50,11 @@ window.AINSOUK_CONFIG = {
     "jm",
     "ad"
    ],
-   "sel": "PARBSEmKZh8hjRBY+aQHbA==",
-   "hash": "4XB2eflf66dz7/CyabymmIS4ZGXGxPTj97BP+NZywBg=",
+   "sel": "ZqA1YN2wv9hZD4iTEmlh0A==",
+   "hash": "viVRBaYQnrdUAFFyGCDCvzArZZiJeDhQjTKbOOZJfW8=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   },
   {
    "id": "aux03",
@@ -66,11 +66,11 @@ window.AINSOUK_CONFIG = {
     "nr",
     "kh"
    ],
-   "sel": "osqVvR4bLFW+i9R6VX8Rsw==",
-   "hash": "9smXyLb0LL6kOVewi1DzwBs4kJEzf5cKvN5TdM1XHYQ=",
+   "sel": "haz6WRLtlBSQje4axaK2wg==",
+   "hash": "jbU2sWS4nPXc/wCkufiEAL8WEQOv2aViP9En/86R7b8=",
    "iter": 100000,
    "actif": true,
-   "cree": "2026-11-14"
+   "cree": "2026-12-03"
   }
  ],
  "souks": [
